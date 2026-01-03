@@ -1,21 +1,26 @@
-async def task_1(i: int):
+import asyncio
+
+
+async def task_1(i: int, otvet):
+    otvet.append('1')
     if i == 0:
-        return
+        return otvet
 
     if i > 5:
-        await task_2(i // 2)
+        await task_2(i // 2, otvet)
     else:
-        await task_2(i - 1)
+        await task_2(i - 1, otvet)
 
 
-async def task_2(i: int):
+async def task_2(i: int, otvet):
+    otvet.append('2')
     if i == 0:
-        return
+        return otvet
 
     if i % 2 == 0:
-        await task_1(i // 2)
+        await task_1(i // 2, otvet)
     else:
-        await task_2(i - 1)
+        await task_2(i - 1, otvet)
 
 
 async def coroutines_execution_order(i: int = 42) -> int:
@@ -27,6 +32,8 @@ async def coroutines_execution_order(i: int = 42) -> int:
     # Пример:
     # i = 7
     # return 12212
-    await task_1(i)
+    otvet = []
+    await task_1(i, otvet)
+    return int(''.join(otvet))
 
     # YOUR CODE GOES HERE

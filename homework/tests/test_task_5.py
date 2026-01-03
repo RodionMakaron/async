@@ -63,7 +63,7 @@ async def test_limit_execution_time_many():
     for i in range(n_calls):
         waiters = [RandomWaiter(delay - 0.1) for _ in range(5)]
         t = time.monotonic()
-        await limit_execution_time_many(*[rw.random_wait() for rw in waiters], max_execution_time=delay)
+        await limit_execution_time_many([rw.random_wait() for rw in waiters], max_execution_time=delay)
         duration = time.monotonic() - t
 
         assert all(rw.is_called for rw in waiters), "некоторые корутины не были вызваны!"
